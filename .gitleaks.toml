@@ -1,0 +1,6 @@
+# gitleaks configuration: the default rules. Add an [[allowlists]] entry, with a reason, only for a
+# proven false positive.
+title = "terraform-policy-as-code-azure"
+
+[extend]
+useDefault = true
