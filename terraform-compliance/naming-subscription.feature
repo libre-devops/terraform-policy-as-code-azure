@@ -7,5 +7,5 @@ Feature: Azure naming convention for Microsoft.Subscription
   Scenario: azurerm_subscription names follow the convention for Subscription
     # Subscription: sub-${infix}-${outfix}-${suffix}-${numbering}, for example sub-ldo-uks-prd-001
     Given I have azurerm_subscription defined
-    Then it must contain name
-    And its value must match the "^(?=.{3,63}$)sub-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    Then it must contain subscription_name
+    And its value must match the "^(?=.{3,63}$)sub-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex

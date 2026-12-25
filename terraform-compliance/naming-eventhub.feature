@@ -8,7 +8,7 @@ Feature: Azure naming convention for Microsoft.EventHub
     # Event Hub: evh-${infix}-${outfix}-${suffix}-${numbering}, for example evh-ldo-uks-prd-001
     Given I have azurerm_eventhub defined
     Then it must contain name
-    And its value must match the "^(?=.{1,256}$)evh-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,256}$)evh-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_eventhub_authorization_rule names follow the convention for Event Hub Authorization Rule
@@ -22,7 +22,7 @@ Feature: Azure naming convention for Microsoft.EventHub
     # Event Hub Cluster: evhcl-${infix}-${outfix}-${suffix}-${numbering}, for example evhcl-ldo-uks-prd-001
     Given I have azurerm_eventhub_cluster defined
     Then it must contain name
-    And its value must match the "^(?=.{6,50}$)evhcl-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{6,50}$)evhcl-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_eventhub_consumer_group names follow the convention for Event Hub Consumer Group
@@ -36,7 +36,7 @@ Feature: Azure naming convention for Microsoft.EventHub
     # Event Hub Namespace: evhns-${infix}-${outfix}-${suffix}-${numbering}, for example evhns-ldo-uks-prd-001
     Given I have azurerm_eventhub_namespace defined
     Then it must contain name
-    And its value must match the "^(?=.{6,50}$)evhns-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{6,50}$)evhns-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_eventhub_namespace_authorization_rule names follow the convention for Event Hub Namespace Authorization Rule
@@ -50,7 +50,7 @@ Feature: Azure naming convention for Microsoft.EventHub
     # Event Hub Namespace DR Config: drcfg-${infix}-${outfix}-${suffix}-${numbering}, for example drcfg-ldo-uks-prd-001
     Given I have azurerm_eventhub_namespace_disaster_recovery_config defined
     Then it must contain name
-    And its value must match the "^(?=.{6,50}$)drcfg-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{6,50}$)drcfg-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_eventhub_namespace_schema_group names follow the convention for Event Hub Schema Group

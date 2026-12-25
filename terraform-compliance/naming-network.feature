@@ -8,63 +8,63 @@ Feature: Azure naming convention for Microsoft.Network
     # Application Gateway: agw-${infix}-${outfix}-${suffix}-${numbering}, for example agw-ldo-uks-prd-001
     Given I have azurerm_application_gateway defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)agw-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)agw-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_application_security_group names follow the convention for Application Security Group
     # Application Security Group: asg-${infix}-${outfix}-${suffix}-${numbering}, for example asg-ldo-uks-prd-web-001
     Given I have azurerm_application_security_group defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)asg-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)asg-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_bastion_host names follow the convention for Bastion
     # Bastion: bas-${infix}-${outfix}-${suffix}-${numbering}, for example bas-ldo-uks-prd-001
     Given I have azurerm_bastion_host defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)bas-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)bas-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_cdn_frontdoor_firewall_policy names follow the convention for Front Door WAF Policy
-    # Front Door WAF Policy: fdfp-${infix}-${outfix}-${suffix}-${numbering}, for example fdfp-ldo-uks-prd-001
+    # Front Door WAF Policy: fdfp${infix}${outfix}${suffix}${numbering}, for example fdfpldouksprd001
     Given I have azurerm_cdn_frontdoor_firewall_policy defined
     Then it must contain name
-    And its value must match the "^(?=.{1,128}$)fdfp-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,128}$)fdfp[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_express_route_circuit names follow the convention for Express Route Circuit
     # Express Route Circuit: erc-${infix}-${outfix}-${suffix}-${numbering}, for example erc-ldo-uks-prd-001
     Given I have azurerm_express_route_circuit defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)erc-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)erc-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_firewall names follow the convention for Azure Firewall
     # Azure Firewall: afw-${infix}-${outfix}-${suffix}-${numbering}, for example afw-ldo-uks-prd-001
     Given I have azurerm_firewall defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)afw-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)afw-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_firewall_policy names follow the convention for Firewall Policy
     # Firewall Policy: afwp-${infix}-${outfix}-${suffix}-${numbering}, for example afwp-ldo-uks-prd-001
     Given I have azurerm_firewall_policy defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)afwp-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)afwp-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_frontdoor names follow the convention for Front Door
     # Front Door: fd-${infix}-${outfix}-${suffix}-${numbering}, for example fd-ldo-uks-prd-001
     Given I have azurerm_frontdoor defined
     Then it must contain name
-    And its value must match the "^(?=.{5,64}$)fd-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{5,64}$)fd-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_frontdoor_firewall_policy names follow the convention for Front Door WAF Policy
-    # Front Door WAF Policy: fdfp-${infix}-${outfix}-${suffix}-${numbering}, for example fdfp-ldo-uks-prd-001
+    # Front Door WAF Policy: fdfp${infix}${outfix}${suffix}${numbering}, for example fdfpldouksprd001
     Given I have azurerm_frontdoor_firewall_policy defined
     Then it must contain name
-    And its value must match the "^(?=.{1,128}$)fdfp-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,128}$)fdfp[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_lb names follow the convention for Load Balancer (External) or Load Balancer (Internal)
@@ -72,7 +72,7 @@ Feature: Azure naming convention for Microsoft.Network
     # Load Balancer (External): lbe-${infix}-${outfix}-${suffix}-${numbering}, for example lbe-ldo-uks-prd-001
     Given I have azurerm_lb defined
     Then it must contain name
-    And its value must match the "^(?:(?=.{1,80}$)lbe-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$|(?=.{1,80}$)lbi-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$)" regex
+    And its value must match the "^(?:(?=.{1,80}$)lbe-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$|(?=.{1,80}$)lbi-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$)" regex
 
   @case_sensitive
   Scenario: azurerm_lb_nat_rule names follow the convention for Load Balancer Inbound NAT Rule
@@ -86,21 +86,21 @@ Feature: Azure naming convention for Microsoft.Network
     # Local Network Gateway: lgw-${infix}-${outfix}-${suffix}-${numbering}, for example lgw-ldo-uks-prd-001
     Given I have azurerm_local_network_gateway defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)lgw-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)lgw-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_nat_gateway names follow the convention for NAT Gateway
     # NAT Gateway: ng-${infix}-${outfix}-${suffix}-${numbering}, for example ng-ldo-uks-prd-001
     Given I have azurerm_nat_gateway defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)ng-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)ng-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_network_ddos_protection_plan names follow the convention for DDoS Protection Plan
     # DDoS Protection Plan: ddospp-${infix}-${outfix}-${suffix}-${numbering}, for example ddospp-ldo-uks-prd-001
     Given I have azurerm_network_ddos_protection_plan defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)ddospp-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)ddospp-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_network_interface names follow the convention for Network Interface
@@ -114,35 +114,35 @@ Feature: Azure naming convention for Microsoft.Network
     # Network Security Group: nsg-${infix}-${outfix}-${suffix}-${numbering}, for example nsg-ldo-uks-prd-001
     Given I have azurerm_network_security_group defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)nsg-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)nsg-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_network_security_perimeter names follow the convention for Network Security Perimeter
     # Network Security Perimeter: nsp-${infix}-${outfix}-${suffix}-${numbering}, for example nsp-ldo-uks-prd-001
     Given I have azurerm_network_security_perimeter defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)nsp-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)nsp-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_network_watcher names follow the convention for Network Watcher
     # Network Watcher: nw-${infix}-${outfix}-${suffix}-${numbering}, for example nw-ldo-uks-prd-001
     Given I have azurerm_network_watcher defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)nw-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)nw-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_private_dns_resolver names follow the convention for DNS Private Resolver
     # DNS Private Resolver: dnspr-${infix}-${outfix}-${suffix}-${numbering}, for example dnspr-ldo-uks-prd-001
     Given I have azurerm_private_dns_resolver defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)dnspr-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)dnspr-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_private_dns_resolver_dns_forwarding_ruleset names follow the convention for DNS Forwarding Ruleset
     # DNS Forwarding Ruleset: dnsfrs-${infix}-${outfix}-${suffix}-${numbering}, for example dnsfrs-ldo-uks-prd-001
     Given I have azurerm_private_dns_resolver_dns_forwarding_ruleset defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)dnsfrs-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)dnsfrs-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_private_dns_resolver_forwarding_rule names follow the convention for DNS Forwarding Rule
@@ -156,14 +156,14 @@ Feature: Azure naming convention for Microsoft.Network
     # DNS Private Resolver Inbound Endpoint: in-${infix}-${outfix}-${suffix}-${numbering}, for example in-ldo-uks-prd-001
     Given I have azurerm_private_dns_resolver_inbound_endpoint defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)in-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)in-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_private_dns_resolver_outbound_endpoint names follow the convention for DNS Private Resolver Outbound Endpoint
     # DNS Private Resolver Outbound Endpoint: out-${infix}-${outfix}-${suffix}-${numbering}, for example out-ldo-uks-prd-001
     Given I have azurerm_private_dns_resolver_outbound_endpoint defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)out-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)out-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_private_dns_resolver_virtual_network_link names follow the convention for DNS Forwarding Ruleset Virtual Network Link
@@ -174,73 +174,73 @@ Feature: Azure naming convention for Microsoft.Network
 
   @case_sensitive
   Scenario: azurerm_private_dns_zone names follow the convention for Private DNS Zone
-    # Private DNS Zone: privatelink.${service}.core.windows.net, for example privatelink.blob.core.windows.net
+    # Private DNS Zone: ${dns_zone_name}, for example privatelink.vaultcore.azure.net
     Given I have azurerm_private_dns_zone defined
     Then it must contain name
-    And its value must match the "^(?=.{1,63}$)privatelink\..+\.core\.windows\.net$" regex
+    And its value must match the "^(?=.{1,63}$)[a-z0-9_-]+(?:\.[a-z0-9_-]+)+$" regex
 
   @case_sensitive
   Scenario: azurerm_private_dns_zone_virtual_network_link names follow the convention for Private DNS Zone VNet Link
     # Private DNS Zone VNet Link: pdnsvnl-${infix}-${outfix}-${suffix}-${numbering}, for example pdnsvnl-ldo-uks-prd-001
     Given I have azurerm_private_dns_zone_virtual_network_link defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)pdnsvnl-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)pdnsvnl-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_private_endpoint names follow the convention for Private Endpoint
     # Private Endpoint: pep-${subresource}-${resource_name}, for example pep-vault-kv-ldo-uks-prd-001
     Given I have azurerm_private_endpoint defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)pep-.+-.+$" regex
+    And its value must match the "^(?=.{2,64}$)pep-.+-.+$" regex
 
   @case_sensitive
   Scenario: azurerm_private_link_service names follow the convention for Private Link Service
     # Private Link Service: pl-${infix}-${outfix}-${suffix}-${numbering}, for example pl-ldo-uks-prd-001
     Given I have azurerm_private_link_service defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)pl-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{2,64}$)pl-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_public_ip names follow the convention for Public IP Address
     # Public IP Address: pip-${infix}-${outfix}-${suffix}-${numbering}, for example pip-ldo-uks-prd-001
     Given I have azurerm_public_ip defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)pip-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)pip-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_public_ip_prefix names follow the convention for Public IP Prefix
     # Public IP Prefix: ippre-${infix}-${outfix}-${suffix}-${numbering}, for example ippre-ldo-uks-prd-001
     Given I have azurerm_public_ip_prefix defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)ippre-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)ippre-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_route names follow the convention for Route Table Route
     # Route Table Route: route-${infix}-${outfix}-${suffix}-${numbering}, for example route-ldo-uks-prd-001
     Given I have azurerm_route defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)route-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)route-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_route_filter names follow the convention for Route Filter
     # Route Filter: rf-${infix}-${outfix}-${suffix}-${numbering}, for example rf-ldo-uks-prd-001
     Given I have azurerm_route_filter defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)rf-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)rf-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_route_server names follow the convention for Route Server
     # Route Server: rtsvr-${infix}-${outfix}-${suffix}-${numbering}, for example rtsvr-ldo-uks-prd-001
     Given I have azurerm_route_server defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)rtsvr-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)rtsvr-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_route_table names follow the convention for Route Table
     # Route Table: rt-${infix}-${outfix}-${suffix}-${numbering}, for example rt-ldo-uks-prd-001
     Given I have azurerm_route_table defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)rt-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)rt-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_subnet names follow the convention for Subnet
@@ -254,35 +254,35 @@ Feature: Azure naming convention for Microsoft.Network
     # Service Endpoint Policy: se-${infix}-${outfix}-${suffix}-${numbering}, for example se-ldo-uks-prd-001
     Given I have azurerm_subnet_service_endpoint_storage_policy defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)se-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)se-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_traffic_manager_profile names follow the convention for Traffic Manager Profile
     # Traffic Manager Profile: traf-${infix}-${outfix}-${suffix}-${numbering}, for example traf-ldo-uks-prd-001
     Given I have azurerm_traffic_manager_profile defined
     Then it must contain name
-    And its value must match the "^(?=.{1,63}$)traf-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,63}$)traf-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_virtual_network names follow the convention for Virtual Network
     # Virtual Network: vnet-${infix}-${outfix}-${suffix}-${numbering}, for example vnet-ldo-uks-prd-001
     Given I have azurerm_virtual_network defined
     Then it must contain name
-    And its value must match the "^(?=.{2,64}$)vnet-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{2,64}$)vnet-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_virtual_network_gateway names follow the convention for Virtual Network Gateway
     # Virtual Network Gateway: vgw-${infix}-${outfix}-${suffix}-${numbering}, for example vgw-ldo-uks-prd-001
     Given I have azurerm_virtual_network_gateway defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)vgw-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)vgw-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_virtual_network_gateway_connection names follow the convention for Connection
     # Connection: conn-${infix}-${outfix}-${suffix}-${numbering}, for example conn-ldo-uks-prd-001
     Given I have azurerm_virtual_network_gateway_connection defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)conn-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)conn-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_virtual_network_peering names follow the convention for Virtual Network Peering
@@ -296,28 +296,28 @@ Feature: Azure naming convention for Microsoft.Network
     # Virtual WAN: vwan-${infix}-${outfix}-${suffix}-${numbering}, for example vwan-ldo-uks-prd-001
     Given I have azurerm_virtual_wan defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)vwan-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)vwan-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_vpn_gateway names follow the convention for VPN Gateway
     # VPN Gateway: vpng-${infix}-${outfix}-${suffix}-${numbering}, for example vpng-ldo-uks-prd-001
     Given I have azurerm_vpn_gateway defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)vpng-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)vpng-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_vpn_gateway_connection names follow the convention for VPN Gateway Connection
     # VPN Gateway Connection: vcn-${infix}-${outfix}-${suffix}-${numbering}, for example vcn-ldo-uks-prd-001
     Given I have azurerm_vpn_gateway_connection defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)vcn-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)vcn-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_vpn_site names follow the convention for VPN Site
     # VPN Site: vst-${infix}-${outfix}-${suffix}-${numbering}, for example vst-ldo-uks-prd-001
     Given I have azurerm_vpn_site defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)vst-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)vst-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_web_application_firewall_policy names follow the convention for Web Application Firewall Policy (Application Gateway) or Web Application Firewall Policy (named after its Application Gateway)
@@ -325,4 +325,4 @@ Feature: Azure naming convention for Microsoft.Network
     # Web Application Firewall Policy (Application Gateway): waf-${infix}-${outfix}-${suffix}-${numbering}, for example waf-ldo-uks-prd-001
     Given I have azurerm_web_application_firewall_policy defined
     Then it must contain name
-    And its value must match the "^(?:(?=.{1,128}$)waf-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$|(?=.{1,128}$)waf-agw-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$)" regex
+    And its value must match the "^(?:(?=.{1,128}$)waf-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$|(?=.{1,128}$)waf-agw-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$)" regex

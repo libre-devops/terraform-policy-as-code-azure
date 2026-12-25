@@ -8,46 +8,46 @@ Feature: Azure naming convention for Microsoft.CostManagement
     # Cost Management Export: cmexport${infix}${outfix}${suffix}${numbering}, for example cmexportldouksprd001
     Given I have azurerm_billing_account_cost_management_export defined
     Then it must contain name
-    And its value must match the "^(?=.{3,64}$)cmexport[a-z]{2,4}[a-z]{2,3}(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
+    And its value must match the "^(?=.{3,64}$)cmexport[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_cost_anomaly_alert names follow the convention for Cost Anomaly Alert
     # Cost Anomaly Alert: cmalert-${infix}-${outfix}-${suffix}-${numbering}, for example cmalert-ldo-uks-prd-001
     Given I have azurerm_cost_anomaly_alert defined
     Then it must contain name
-    And its value must match the "^(?=.{1,63}$)cmalert-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,63}$)cmalert-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_cost_management_scheduled_action names follow the convention for Cost Management Scheduled Action
     # Cost Management Scheduled Action: cmsa${infix}${outfix}${suffix}${numbering}, for example cmsaldouksprd001
     Given I have azurerm_cost_management_scheduled_action defined
     Then it must contain name
-    And its value must match the "^(?=.{3,64}$)cmsa[a-z]{2,4}[a-z]{2,3}(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
+    And its value must match the "^(?=.{3,64}$)cmsa[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_resource_group_cost_management_export names follow the convention for Cost Management Export
     # Cost Management Export: cmexport${infix}${outfix}${suffix}${numbering}, for example cmexportldouksprd001
     Given I have azurerm_resource_group_cost_management_export defined
     Then it must contain name
-    And its value must match the "^(?=.{3,64}$)cmexport[a-z]{2,4}[a-z]{2,3}(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
+    And its value must match the "^(?=.{3,64}$)cmexport[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_resource_group_cost_management_view names follow the convention for Cost Management View
     # Cost Management View: cmview${infix}${outfix}${suffix}${numbering}, for example cmviewldouksprd001
     Given I have azurerm_resource_group_cost_management_view defined
     Then it must contain name
-    And its value must match the "^(?=.{3,64}$)cmview[a-z]{2,4}[a-z]{2,3}(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
+    And its value must match the "^(?=.{3,64}$)cmview[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_subscription_cost_management_export names follow the convention for Cost Management Export
     # Cost Management Export: cmexport${infix}${outfix}${suffix}${numbering}, for example cmexportldouksprd001
     Given I have azurerm_subscription_cost_management_export defined
     Then it must contain name
-    And its value must match the "^(?=.{3,64}$)cmexport[a-z]{2,4}[a-z]{2,3}(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
+    And its value must match the "^(?=.{3,64}$)cmexport[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_subscription_cost_management_view names follow the convention for Cost Management View
     # Cost Management View: cmview${infix}${outfix}${suffix}${numbering}, for example cmviewldouksprd001
     Given I have azurerm_subscription_cost_management_view defined
     Then it must contain name
-    And its value must match the "^(?=.{3,64}$)cmview[a-z]{2,4}[a-z]{2,3}(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
+    And its value must match the "^(?=.{3,64}$)cmview[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex

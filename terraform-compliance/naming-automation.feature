@@ -8,109 +8,109 @@ Feature: Azure naming convention for Microsoft.Automation
     # Automation Account: aa-${infix}-${outfix}-${suffix}-${numbering}, for example aa-ldo-uks-prd-001
     Given I have azurerm_automation_account defined
     Then it must contain name
-    And its value must match the "^(?=.{6,50}$)aa-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{6,50}$)aa-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_automation_certificate names follow the convention for Automation Account Certificate
-    # Automation Account Certificate: cert-${aa_name}, for example cert-aa-ldo-uks-prd-001
+    # Automation Account Certificate: cert-${purpose}, for example cert-api-client
     Given I have azurerm_automation_certificate defined
     Then it must contain name
     And its value must match the "^(?=.{1,128}$)cert-.+$" regex
 
   @case_sensitive
   Scenario: azurerm_automation_connection names follow the convention for Automation Account Connection
-    # Automation Account Connection: conn-${aa_name}, for example conn-aa-ldo-uks-prd-001
+    # Automation Account Connection: conn-${purpose}, for example conn-run-as
     Given I have azurerm_automation_connection defined
     Then it must contain name
     And its value must match the "^(?=.{1,128}$)conn-.+$" regex
 
   @case_sensitive
   Scenario: azurerm_automation_connection_certificate names follow the convention for Automation Account Connection
-    # Automation Account Connection: conn-${aa_name}, for example conn-aa-ldo-uks-prd-001
+    # Automation Account Connection: conn-${purpose}, for example conn-run-as
     Given I have azurerm_automation_connection_certificate defined
     Then it must contain name
     And its value must match the "^(?=.{1,128}$)conn-.+$" regex
 
   @case_sensitive
   Scenario: azurerm_automation_connection_classic_certificate names follow the convention for Automation Account Connection
-    # Automation Account Connection: conn-${aa_name}, for example conn-aa-ldo-uks-prd-001
+    # Automation Account Connection: conn-${purpose}, for example conn-run-as
     Given I have azurerm_automation_connection_classic_certificate defined
     Then it must contain name
     And its value must match the "^(?=.{1,128}$)conn-.+$" regex
 
   @case_sensitive
   Scenario: azurerm_automation_connection_service_principal names follow the convention for Automation Account Connection
-    # Automation Account Connection: conn-${aa_name}, for example conn-aa-ldo-uks-prd-001
+    # Automation Account Connection: conn-${purpose}, for example conn-run-as
     Given I have azurerm_automation_connection_service_principal defined
     Then it must contain name
     And its value must match the "^(?=.{1,128}$)conn-.+$" regex
 
   @case_sensitive
   Scenario: azurerm_automation_credential names follow the convention for Automation Account Credential
-    # Automation Account Credential: cred-${aa_name}, for example cred-aa-ldo-uks-prd-001
+    # Automation Account Credential: cred-${purpose}, for example cred-sql-reader
     Given I have azurerm_automation_credential defined
     Then it must contain name
     And its value must match the "^(?=.{1,128}$)cred-.+$" regex
 
   @case_sensitive
   Scenario: azurerm_automation_runbook names follow the convention for Automation Account Runbook
-    # Automation Account Runbook: runbk-${aa_name}, for example runbk-aa-ldo-uks-prd-001
+    # Automation Account Runbook: runbk-${purpose}, for example runbk-stop-vms-out-of-hours
     Given I have azurerm_automation_runbook defined
     Then it must contain name
     And its value must match the "^(?=.{1,63}$)runbk-.+$" regex
 
   @case_sensitive
   Scenario: azurerm_automation_schedule names follow the convention for Automation Account Schedule
-    # Automation Account Schedule: sched-${aa_name}, for example sched-mon-fri-vm-turnoff
+    # Automation Account Schedule: sched-${purpose}, for example sched-mon-fri-vm-turnoff
     Given I have azurerm_automation_schedule defined
     Then it must contain name
     And its value must match the "^(?=.{1,128}$)sched-.+$" regex
 
   @case_sensitive
   Scenario: azurerm_automation_variable_bool names follow the convention for Automation Account Variable
-    # Automation Account Variable: var-${aa_name}, for example var-aa-ldo-uks-prd-001-admin-password
+    # Automation Account Variable: var-${purpose}, for example var-admin-email
     Given I have azurerm_automation_variable_bool defined
     Then it must contain name
     And its value must match the "^(?=.{1,128}$)var-.+$" regex
 
   @case_sensitive
   Scenario: azurerm_automation_variable_datetime names follow the convention for Automation Account Variable
-    # Automation Account Variable: var-${aa_name}, for example var-aa-ldo-uks-prd-001-admin-password
+    # Automation Account Variable: var-${purpose}, for example var-admin-email
     Given I have azurerm_automation_variable_datetime defined
     Then it must contain name
     And its value must match the "^(?=.{1,128}$)var-.+$" regex
 
   @case_sensitive
   Scenario: azurerm_automation_variable_int names follow the convention for Automation Account Variable
-    # Automation Account Variable: var-${aa_name}, for example var-aa-ldo-uks-prd-001-admin-password
+    # Automation Account Variable: var-${purpose}, for example var-admin-email
     Given I have azurerm_automation_variable_int defined
     Then it must contain name
     And its value must match the "^(?=.{1,128}$)var-.+$" regex
 
   @case_sensitive
   Scenario: azurerm_automation_variable_object names follow the convention for Automation Account Variable
-    # Automation Account Variable: var-${aa_name}, for example var-aa-ldo-uks-prd-001-admin-password
+    # Automation Account Variable: var-${purpose}, for example var-admin-email
     Given I have azurerm_automation_variable_object defined
     Then it must contain name
     And its value must match the "^(?=.{1,128}$)var-.+$" regex
 
   @case_sensitive
   Scenario: azurerm_automation_variable_string names follow the convention for Automation Account Variable
-    # Automation Account Variable: var-${aa_name}, for example var-aa-ldo-uks-prd-001-admin-password
+    # Automation Account Variable: var-${purpose}, for example var-admin-email
     Given I have azurerm_automation_variable_string defined
     Then it must contain name
     And its value must match the "^(?=.{1,128}$)var-.+$" regex
 
   @case_sensitive
   Scenario: azurerm_automation_watcher names follow the convention for Automation Account Watcher
-    # Automation Account Watcher: watch-${aa_name}, for example watch-aa-ldo-uks-prd-001-vmcrguksmvp004
+    # Automation Account Watcher: watch-${purpose}, for example watch-new-blobs
     Given I have azurerm_automation_watcher defined
     Then it must contain name
     And its value must match the "^(?=.{1,63}$)watch-.+$" regex
 
   @case_sensitive
   Scenario: azurerm_automation_webhook names follow the convention for Automation Account Webhook
-    # Automation Account Webhook: wbhk-${aa_name}, for example wbhk-aa-ldo-uks-prd-001
+    # Automation Account Webhook: wbhk-${purpose}, for example wbhk-stop-vms
     Given I have azurerm_automation_webhook defined
     Then it must contain name
     And its value must match the "^(?=.{1,128}$)wbhk-.+$" regex

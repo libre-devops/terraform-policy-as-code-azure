@@ -8,18 +8,18 @@ Feature: Azure naming convention for Microsoft.NotificationHubs
     # Notification Hub: ntf-${infix}-${outfix}-${suffix}-${numbering}, for example ntf-ldo-uks-prd-001
     Given I have azurerm_notification_hub defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)ntf-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)ntf-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_notification_hub_authorization_rule names follow the convention for Notification Hub Authorization Rule
     # Notification Hub Authorization Rule: ntfrule-${infix}-${outfix}-${suffix}-${numbering}, for example ntfrule-ldo-uks-prd-001
     Given I have azurerm_notification_hub_authorization_rule defined
     Then it must contain name
-    And its value must match the "^(?=.{1,256}$)ntfrule-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,256}$)ntfrule-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_notification_hub_namespace names follow the convention for Notification Hubs Namespace
     # Notification Hubs Namespace: ntfns-${infix}-${outfix}-${suffix}-${numbering}, for example ntfns-ldo-uks-prd-001
     Given I have azurerm_notification_hub_namespace defined
     Then it must contain name
-    And its value must match the "^(?=.{6,50}$)ntfns-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{6,50}$)ntfns-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex

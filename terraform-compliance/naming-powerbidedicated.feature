@@ -5,7 +5,7 @@ Feature: Azure naming convention for Microsoft.PowerBIDedicated
 
   @case_sensitive
   Scenario: azurerm_powerbi_embedded names follow the convention for PowerBI Dedicated Capacity
-    # PowerBI Dedicated Capacity: pbi-${infix}-${outfix}-${suffix}-${numbering}, for example pbi-ldo-uks-prd-001
+    # PowerBI Dedicated Capacity: pbi${infix}${outfix}${suffix}${numbering}, for example pbildouksprd001
     Given I have azurerm_powerbi_embedded defined
     Then it must contain name
-    And its value must match the "^(?=.{3,63}$)pbi-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{3,63}$)pbi[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex

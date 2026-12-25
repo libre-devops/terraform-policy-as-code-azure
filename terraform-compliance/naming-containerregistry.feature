@@ -8,32 +8,32 @@ Feature: Azure naming convention for Microsoft.ContainerRegistry
     # Container Registry: cr${infix}${outfix}${suffix}${numbering}, for example crldouksprd001
     Given I have azurerm_container_registry defined
     Then it must contain name
-    And its value must match the "^(?=.{5,50}$)cr[a-z]{2,4}[a-z]{2,3}(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
+    And its value must match the "^(?=.{5,50}$)cr[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_container_registry_scope_map names follow the convention for Container Registry Scope Map
     # Container Registry Scope Map: scmap-${infix}-${outfix}-${suffix}-${numbering}, for example scmap-ldo-uks-prd-001
     Given I have azurerm_container_registry_scope_map defined
     Then it must contain name
-    And its value must match the "^(?=.{5,50}$)scmap-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{5,50}$)scmap-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_container_registry_task names follow the convention for Container Registry Task
     # Container Registry Task: tasks-${infix}-${outfix}-${suffix}-${numbering}, for example tasks-ldo-uks-prd-001
     Given I have azurerm_container_registry_task defined
     Then it must contain name
-    And its value must match the "^(?=.{5,50}$)tasks-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{5,50}$)tasks-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_container_registry_token names follow the convention for Container Registry Token
     # Container Registry Token: tokn-${infix}-${outfix}-${suffix}-${numbering}, for example tokn-ldo-uks-prd-001
     Given I have azurerm_container_registry_token defined
     Then it must contain name
-    And its value must match the "^(?=.{5,50}$)tokn-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{5,50}$)tokn-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_container_registry_webhook names follow the convention for Container Registry Webhook
-    # Container Registry Webhook: webhk-${infix}-${outfix}-${suffix}-${numbering}, for example webhk-ldo-uks-prd-001
+    # Container Registry Webhook: webhk${infix}${outfix}${suffix}${numbering}, for example webhkldouksprd001
     Given I have azurerm_container_registry_webhook defined
     Then it must contain name
-    And its value must match the "^(?=.{5,50}$)webhk-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{5,50}$)webhk[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex

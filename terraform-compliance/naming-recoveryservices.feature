@@ -8,25 +8,25 @@ Feature: Azure naming convention for Microsoft.RecoveryServices
     # Recovery Services Backup Policy: rsvbp-${infix}-${outfix}-${suffix}-${numbering}, for example rsvbp-ldo-uks-prd-001
     Given I have azurerm_backup_policy_file_share defined
     Then it must contain name
-    And its value must match the "^(?=.{3,150}$)rsvbp-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{3,150}$)rsvbp-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_backup_policy_vm names follow the convention for Recovery Services Backup Policy
     # Recovery Services Backup Policy: rsvbp-${infix}-${outfix}-${suffix}-${numbering}, for example rsvbp-ldo-uks-prd-001
     Given I have azurerm_backup_policy_vm defined
     Then it must contain name
-    And its value must match the "^(?=.{3,150}$)rsvbp-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{3,150}$)rsvbp-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_backup_policy_vm_workload names follow the convention for Recovery Services Backup Policy
     # Recovery Services Backup Policy: rsvbp-${infix}-${outfix}-${suffix}-${numbering}, for example rsvbp-ldo-uks-prd-001
     Given I have azurerm_backup_policy_vm_workload defined
     Then it must contain name
-    And its value must match the "^(?=.{3,150}$)rsvbp-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{3,150}$)rsvbp-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_recovery_services_vault names follow the convention for Recovery Services Vault
     # Recovery Services Vault: rsv-${infix}-${outfix}-${suffix}-${numbering}, for example rsv-ldo-uks-prd-001
     Given I have azurerm_recovery_services_vault defined
     Then it must contain name
-    And its value must match the "^(?=.{2,50}$)rsv-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{2,50}$)rsv-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex

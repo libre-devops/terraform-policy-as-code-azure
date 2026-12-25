@@ -12,11 +12,11 @@ Feature: Azure naming convention for Microsoft.CognitiveServices
     # Foundry Tools Account (single service, formerly Cognitive Services): cog-${infix}-${outfix}-${suffix}-${numbering}, for example cog-ldo-uks-prd-001
     Given I have azurerm_cognitive_account defined
     Then it must contain name
-    And its value must match the "^(?:(?=.{2,64}$)cog-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$|(?=.{2,64}$)ais-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$|(?=.{2,64}$)aif-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$|(?=.{2,64}$)oai-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$|(?=.{2,64}$)docintel-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$)" regex
+    And its value must match the "^(?:(?=.{2,64}$)cog-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$|(?=.{2,64}$)ais-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$|(?=.{2,64}$)aif-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$|(?=.{2,64}$)oai-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$|(?=.{2,64}$)docintel-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$)" regex
 
   @case_sensitive
   Scenario: azurerm_cognitive_account_project names follow the convention for Foundry Project
     # Foundry Project: aifp-${infix}-${outfix}-${suffix}-${numbering}, for example aifp-ldo-uks-prd-001
     Given I have azurerm_cognitive_account_project defined
     Then it must contain name
-    And its value must match the "^(?=.{2,64}$)aifp-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{2,64}$)aifp-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex

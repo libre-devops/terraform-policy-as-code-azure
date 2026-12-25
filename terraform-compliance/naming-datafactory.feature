@@ -8,326 +8,326 @@ Feature: Azure naming convention for Microsoft.DataFactory
     # Data Factory: adf-${infix}-${outfix}-${suffix}-${numbering}, for example adf-ldo-uks-prd-001
     Given I have azurerm_data_factory defined
     Then it must contain name
-    And its value must match the "^(?=.{3,63}$)adf-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{3,63}$)adf-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_custom_dataset names follow the convention for Data Factory Data Set
-    # Data Factory Data Set: dsets-${infix}-${outfix}-${suffix}-${numbering}, for example dsets-ldo-uks-prd-001
+    # Data Factory Data Set: dsets${infix}${outfix}${suffix}${numbering}, for example dsetsldouksprd001
     Given I have azurerm_data_factory_custom_dataset defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)dsets-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)dsets[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_data_flow names follow the convention for Data Factory Data Flow
-    # Data Factory Data Flow: flows-${infix}-${outfix}-${suffix}-${numbering}, for example flows-ldo-uks-prd-001
+    # Data Factory Data Flow: flows${infix}${outfix}${suffix}${numbering}, for example flowsldouksprd001
     Given I have azurerm_data_factory_data_flow defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)flows-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)flows[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_dataset_azure_blob names follow the convention for Data Factory Data Set
-    # Data Factory Data Set: dsets-${infix}-${outfix}-${suffix}-${numbering}, for example dsets-ldo-uks-prd-001
+    # Data Factory Data Set: dsets${infix}${outfix}${suffix}${numbering}, for example dsetsldouksprd001
     Given I have azurerm_data_factory_dataset_azure_blob defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)dsets-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)dsets[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_dataset_azure_sql_table names follow the convention for Data Factory Data Set
-    # Data Factory Data Set: dsets-${infix}-${outfix}-${suffix}-${numbering}, for example dsets-ldo-uks-prd-001
+    # Data Factory Data Set: dsets${infix}${outfix}${suffix}${numbering}, for example dsetsldouksprd001
     Given I have azurerm_data_factory_dataset_azure_sql_table defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)dsets-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)dsets[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_dataset_binary names follow the convention for Data Factory Data Set
-    # Data Factory Data Set: dsets-${infix}-${outfix}-${suffix}-${numbering}, for example dsets-ldo-uks-prd-001
+    # Data Factory Data Set: dsets${infix}${outfix}${suffix}${numbering}, for example dsetsldouksprd001
     Given I have azurerm_data_factory_dataset_binary defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)dsets-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)dsets[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_dataset_cosmosdb_sqlapi names follow the convention for Data Factory Data Set
-    # Data Factory Data Set: dsets-${infix}-${outfix}-${suffix}-${numbering}, for example dsets-ldo-uks-prd-001
+    # Data Factory Data Set: dsets${infix}${outfix}${suffix}${numbering}, for example dsetsldouksprd001
     Given I have azurerm_data_factory_dataset_cosmosdb_sqlapi defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)dsets-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)dsets[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_dataset_delimited_text names follow the convention for Data Factory Data Set
-    # Data Factory Data Set: dsets-${infix}-${outfix}-${suffix}-${numbering}, for example dsets-ldo-uks-prd-001
+    # Data Factory Data Set: dsets${infix}${outfix}${suffix}${numbering}, for example dsetsldouksprd001
     Given I have azurerm_data_factory_dataset_delimited_text defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)dsets-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)dsets[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_dataset_http names follow the convention for Data Factory Data Set
-    # Data Factory Data Set: dsets-${infix}-${outfix}-${suffix}-${numbering}, for example dsets-ldo-uks-prd-001
+    # Data Factory Data Set: dsets${infix}${outfix}${suffix}${numbering}, for example dsetsldouksprd001
     Given I have azurerm_data_factory_dataset_http defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)dsets-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)dsets[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_dataset_json names follow the convention for Data Factory Data Set
-    # Data Factory Data Set: dsets-${infix}-${outfix}-${suffix}-${numbering}, for example dsets-ldo-uks-prd-001
+    # Data Factory Data Set: dsets${infix}${outfix}${suffix}${numbering}, for example dsetsldouksprd001
     Given I have azurerm_data_factory_dataset_json defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)dsets-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)dsets[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_dataset_mysql names follow the convention for Data Factory Data Set
-    # Data Factory Data Set: dsets-${infix}-${outfix}-${suffix}-${numbering}, for example dsets-ldo-uks-prd-001
+    # Data Factory Data Set: dsets${infix}${outfix}${suffix}${numbering}, for example dsetsldouksprd001
     Given I have azurerm_data_factory_dataset_mysql defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)dsets-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)dsets[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_dataset_parquet names follow the convention for Data Factory Data Set
-    # Data Factory Data Set: dsets-${infix}-${outfix}-${suffix}-${numbering}, for example dsets-ldo-uks-prd-001
+    # Data Factory Data Set: dsets${infix}${outfix}${suffix}${numbering}, for example dsetsldouksprd001
     Given I have azurerm_data_factory_dataset_parquet defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)dsets-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)dsets[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_dataset_postgresql names follow the convention for Data Factory Data Set
-    # Data Factory Data Set: dsets-${infix}-${outfix}-${suffix}-${numbering}, for example dsets-ldo-uks-prd-001
+    # Data Factory Data Set: dsets${infix}${outfix}${suffix}${numbering}, for example dsetsldouksprd001
     Given I have azurerm_data_factory_dataset_postgresql defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)dsets-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)dsets[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_dataset_snowflake names follow the convention for Data Factory Data Set
-    # Data Factory Data Set: dsets-${infix}-${outfix}-${suffix}-${numbering}, for example dsets-ldo-uks-prd-001
+    # Data Factory Data Set: dsets${infix}${outfix}${suffix}${numbering}, for example dsetsldouksprd001
     Given I have azurerm_data_factory_dataset_snowflake defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)dsets-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)dsets[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_dataset_sql_server_table names follow the convention for Data Factory Data Set
-    # Data Factory Data Set: dsets-${infix}-${outfix}-${suffix}-${numbering}, for example dsets-ldo-uks-prd-001
+    # Data Factory Data Set: dsets${infix}${outfix}${suffix}${numbering}, for example dsetsldouksprd001
     Given I have azurerm_data_factory_dataset_sql_server_table defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)dsets-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)dsets[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_flowlet_data_flow names follow the convention for Data Factory Data Flow
-    # Data Factory Data Flow: flows-${infix}-${outfix}-${suffix}-${numbering}, for example flows-ldo-uks-prd-001
+    # Data Factory Data Flow: flows${infix}${outfix}${suffix}${numbering}, for example flowsldouksprd001
     Given I have azurerm_data_factory_flowlet_data_flow defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)flows-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)flows[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_integration_runtime_azure names follow the convention for Data Factory Integration Runtime
     # Data Factory Integration Runtime: run-${infix}-${outfix}-${suffix}-${numbering}, for example run-ldo-uks-prd-001
     Given I have azurerm_data_factory_integration_runtime_azure defined
     Then it must contain name
-    And its value must match the "^(?=.{3,63}$)run-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{3,63}$)run-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_integration_runtime_azure_ssis names follow the convention for Data Factory Integration Runtime
     # Data Factory Integration Runtime: run-${infix}-${outfix}-${suffix}-${numbering}, for example run-ldo-uks-prd-001
     Given I have azurerm_data_factory_integration_runtime_azure_ssis defined
     Then it must contain name
-    And its value must match the "^(?=.{3,63}$)run-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{3,63}$)run-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_integration_runtime_self_hosted names follow the convention for Data Factory Integration Runtime
     # Data Factory Integration Runtime: run-${infix}-${outfix}-${suffix}-${numbering}, for example run-ldo-uks-prd-001
     Given I have azurerm_data_factory_integration_runtime_self_hosted defined
     Then it must contain name
-    And its value must match the "^(?=.{3,63}$)run-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{3,63}$)run-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_linked_custom_service names follow the convention for Data Factory Linked Service
-    # Data Factory Linked Service: lksvc-${infix}-${outfix}-${suffix}-${numbering}, for example lksvc-ldo-uks-prd-001
+    # Data Factory Linked Service: lksvc${infix}${outfix}${suffix}${numbering}, for example lksvcldouksprd001
     Given I have azurerm_data_factory_linked_custom_service defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)lksvc-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)lksvc[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_linked_service_azure_blob_storage names follow the convention for Data Factory Linked Service
-    # Data Factory Linked Service: lksvc-${infix}-${outfix}-${suffix}-${numbering}, for example lksvc-ldo-uks-prd-001
+    # Data Factory Linked Service: lksvc${infix}${outfix}${suffix}${numbering}, for example lksvcldouksprd001
     Given I have azurerm_data_factory_linked_service_azure_blob_storage defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)lksvc-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)lksvc[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_linked_service_azure_databricks names follow the convention for Data Factory Linked Service
-    # Data Factory Linked Service: lksvc-${infix}-${outfix}-${suffix}-${numbering}, for example lksvc-ldo-uks-prd-001
+    # Data Factory Linked Service: lksvc${infix}${outfix}${suffix}${numbering}, for example lksvcldouksprd001
     Given I have azurerm_data_factory_linked_service_azure_databricks defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)lksvc-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)lksvc[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_linked_service_azure_file_storage names follow the convention for Data Factory Linked Service
-    # Data Factory Linked Service: lksvc-${infix}-${outfix}-${suffix}-${numbering}, for example lksvc-ldo-uks-prd-001
+    # Data Factory Linked Service: lksvc${infix}${outfix}${suffix}${numbering}, for example lksvcldouksprd001
     Given I have azurerm_data_factory_linked_service_azure_file_storage defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)lksvc-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)lksvc[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_linked_service_azure_function names follow the convention for Data Factory Linked Service
-    # Data Factory Linked Service: lksvc-${infix}-${outfix}-${suffix}-${numbering}, for example lksvc-ldo-uks-prd-001
+    # Data Factory Linked Service: lksvc${infix}${outfix}${suffix}${numbering}, for example lksvcldouksprd001
     Given I have azurerm_data_factory_linked_service_azure_function defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)lksvc-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)lksvc[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_linked_service_azure_search names follow the convention for Data Factory Linked Service
-    # Data Factory Linked Service: lksvc-${infix}-${outfix}-${suffix}-${numbering}, for example lksvc-ldo-uks-prd-001
+    # Data Factory Linked Service: lksvc${infix}${outfix}${suffix}${numbering}, for example lksvcldouksprd001
     Given I have azurerm_data_factory_linked_service_azure_search defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)lksvc-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)lksvc[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_linked_service_azure_sql_database names follow the convention for Data Factory Linked Service
-    # Data Factory Linked Service: lksvc-${infix}-${outfix}-${suffix}-${numbering}, for example lksvc-ldo-uks-prd-001
+    # Data Factory Linked Service: lksvc${infix}${outfix}${suffix}${numbering}, for example lksvcldouksprd001
     Given I have azurerm_data_factory_linked_service_azure_sql_database defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)lksvc-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)lksvc[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_linked_service_azure_table_storage names follow the convention for Data Factory Linked Service
-    # Data Factory Linked Service: lksvc-${infix}-${outfix}-${suffix}-${numbering}, for example lksvc-ldo-uks-prd-001
+    # Data Factory Linked Service: lksvc${infix}${outfix}${suffix}${numbering}, for example lksvcldouksprd001
     Given I have azurerm_data_factory_linked_service_azure_table_storage defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)lksvc-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)lksvc[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_linked_service_cosmosdb names follow the convention for Data Factory Linked Service
-    # Data Factory Linked Service: lksvc-${infix}-${outfix}-${suffix}-${numbering}, for example lksvc-ldo-uks-prd-001
+    # Data Factory Linked Service: lksvc${infix}${outfix}${suffix}${numbering}, for example lksvcldouksprd001
     Given I have azurerm_data_factory_linked_service_cosmosdb defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)lksvc-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)lksvc[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_linked_service_cosmosdb_mongoapi names follow the convention for Data Factory Linked Service
-    # Data Factory Linked Service: lksvc-${infix}-${outfix}-${suffix}-${numbering}, for example lksvc-ldo-uks-prd-001
+    # Data Factory Linked Service: lksvc${infix}${outfix}${suffix}${numbering}, for example lksvcldouksprd001
     Given I have azurerm_data_factory_linked_service_cosmosdb_mongoapi defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)lksvc-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)lksvc[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_linked_service_data_lake_storage_gen2 names follow the convention for Data Factory Linked Service
-    # Data Factory Linked Service: lksvc-${infix}-${outfix}-${suffix}-${numbering}, for example lksvc-ldo-uks-prd-001
+    # Data Factory Linked Service: lksvc${infix}${outfix}${suffix}${numbering}, for example lksvcldouksprd001
     Given I have azurerm_data_factory_linked_service_data_lake_storage_gen2 defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)lksvc-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)lksvc[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_linked_service_key_vault names follow the convention for Data Factory Linked Service
-    # Data Factory Linked Service: lksvc-${infix}-${outfix}-${suffix}-${numbering}, for example lksvc-ldo-uks-prd-001
+    # Data Factory Linked Service: lksvc${infix}${outfix}${suffix}${numbering}, for example lksvcldouksprd001
     Given I have azurerm_data_factory_linked_service_key_vault defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)lksvc-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)lksvc[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_linked_service_kusto names follow the convention for Data Factory Linked Service
-    # Data Factory Linked Service: lksvc-${infix}-${outfix}-${suffix}-${numbering}, for example lksvc-ldo-uks-prd-001
+    # Data Factory Linked Service: lksvc${infix}${outfix}${suffix}${numbering}, for example lksvcldouksprd001
     Given I have azurerm_data_factory_linked_service_kusto defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)lksvc-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)lksvc[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_linked_service_mysql names follow the convention for Data Factory Linked Service
-    # Data Factory Linked Service: lksvc-${infix}-${outfix}-${suffix}-${numbering}, for example lksvc-ldo-uks-prd-001
+    # Data Factory Linked Service: lksvc${infix}${outfix}${suffix}${numbering}, for example lksvcldouksprd001
     Given I have azurerm_data_factory_linked_service_mysql defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)lksvc-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)lksvc[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_linked_service_odata names follow the convention for Data Factory Linked Service
-    # Data Factory Linked Service: lksvc-${infix}-${outfix}-${suffix}-${numbering}, for example lksvc-ldo-uks-prd-001
+    # Data Factory Linked Service: lksvc${infix}${outfix}${suffix}${numbering}, for example lksvcldouksprd001
     Given I have azurerm_data_factory_linked_service_odata defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)lksvc-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)lksvc[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_linked_service_odbc names follow the convention for Data Factory Linked Service
-    # Data Factory Linked Service: lksvc-${infix}-${outfix}-${suffix}-${numbering}, for example lksvc-ldo-uks-prd-001
+    # Data Factory Linked Service: lksvc${infix}${outfix}${suffix}${numbering}, for example lksvcldouksprd001
     Given I have azurerm_data_factory_linked_service_odbc defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)lksvc-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)lksvc[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_linked_service_postgresql names follow the convention for Data Factory Linked Service
-    # Data Factory Linked Service: lksvc-${infix}-${outfix}-${suffix}-${numbering}, for example lksvc-ldo-uks-prd-001
+    # Data Factory Linked Service: lksvc${infix}${outfix}${suffix}${numbering}, for example lksvcldouksprd001
     Given I have azurerm_data_factory_linked_service_postgresql defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)lksvc-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)lksvc[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_linked_service_sftp names follow the convention for Data Factory Linked Service
-    # Data Factory Linked Service: lksvc-${infix}-${outfix}-${suffix}-${numbering}, for example lksvc-ldo-uks-prd-001
+    # Data Factory Linked Service: lksvc${infix}${outfix}${suffix}${numbering}, for example lksvcldouksprd001
     Given I have azurerm_data_factory_linked_service_sftp defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)lksvc-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)lksvc[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_linked_service_snowflake names follow the convention for Data Factory Linked Service
-    # Data Factory Linked Service: lksvc-${infix}-${outfix}-${suffix}-${numbering}, for example lksvc-ldo-uks-prd-001
+    # Data Factory Linked Service: lksvc${infix}${outfix}${suffix}${numbering}, for example lksvcldouksprd001
     Given I have azurerm_data_factory_linked_service_snowflake defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)lksvc-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)lksvc[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_linked_service_sql_managed_instance names follow the convention for Data Factory Linked Service
-    # Data Factory Linked Service: lksvc-${infix}-${outfix}-${suffix}-${numbering}, for example lksvc-ldo-uks-prd-001
+    # Data Factory Linked Service: lksvc${infix}${outfix}${suffix}${numbering}, for example lksvcldouksprd001
     Given I have azurerm_data_factory_linked_service_sql_managed_instance defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)lksvc-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)lksvc[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_linked_service_sql_server names follow the convention for Data Factory Linked Service
-    # Data Factory Linked Service: lksvc-${infix}-${outfix}-${suffix}-${numbering}, for example lksvc-ldo-uks-prd-001
+    # Data Factory Linked Service: lksvc${infix}${outfix}${suffix}${numbering}, for example lksvcldouksprd001
     Given I have azurerm_data_factory_linked_service_sql_server defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)lksvc-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)lksvc[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_linked_service_synapse names follow the convention for Data Factory Linked Service
-    # Data Factory Linked Service: lksvc-${infix}-${outfix}-${suffix}-${numbering}, for example lksvc-ldo-uks-prd-001
+    # Data Factory Linked Service: lksvc${infix}${outfix}${suffix}${numbering}, for example lksvcldouksprd001
     Given I have azurerm_data_factory_linked_service_synapse defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)lksvc-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)lksvc[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_linked_service_web names follow the convention for Data Factory Linked Service
-    # Data Factory Linked Service: lksvc-${infix}-${outfix}-${suffix}-${numbering}, for example lksvc-ldo-uks-prd-001
+    # Data Factory Linked Service: lksvc${infix}${outfix}${suffix}${numbering}, for example lksvcldouksprd001
     Given I have azurerm_data_factory_linked_service_web defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)lksvc-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)lksvc[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_pipeline names follow the convention for Data Factory Pipeline
     # Data Factory Pipeline: pipe-${infix}-${outfix}-${suffix}-${numbering}, for example pipe-ldo-uks-prd-001
     Given I have azurerm_data_factory_pipeline defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)pipe-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)pipe-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_trigger_blob_event names follow the convention for Data Factory Trigger
     # Data Factory Trigger: trig-${infix}-${outfix}-${suffix}-${numbering}, for example trig-ldo-uks-prd-001
     Given I have azurerm_data_factory_trigger_blob_event defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)trig-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)trig-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_trigger_custom_event names follow the convention for Data Factory Trigger
     # Data Factory Trigger: trig-${infix}-${outfix}-${suffix}-${numbering}, for example trig-ldo-uks-prd-001
     Given I have azurerm_data_factory_trigger_custom_event defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)trig-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)trig-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_trigger_schedule names follow the convention for Data Factory Trigger
     # Data Factory Trigger: trig-${infix}-${outfix}-${suffix}-${numbering}, for example trig-ldo-uks-prd-001
     Given I have azurerm_data_factory_trigger_schedule defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)trig-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)trig-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_data_factory_trigger_tumbling_window names follow the convention for Data Factory Trigger
     # Data Factory Trigger: trig-${infix}-${outfix}-${suffix}-${numbering}, for example trig-ldo-uks-prd-001
     Given I have azurerm_data_factory_trigger_tumbling_window defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)trig-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)trig-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex

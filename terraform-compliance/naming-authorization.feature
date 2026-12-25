@@ -4,11 +4,11 @@ Feature: Azure naming convention for Microsoft.Authorization
   Names follow the Libre DevOps Azure naming convention.
 
   @case_sensitive
-  Scenario: azurerm_management_group_policy_assignment names follow the convention for Policy Assignment
-    # Policy Assignment: pa-${policy_assignment_name}, for example pa-deploy-to-uk-south-only
+  Scenario: azurerm_management_group_policy_assignment names follow the convention for Policy Assignment (management group)
+    # Policy Assignment (management group): pa-${policy_assignment_name}, for example pa-uk-south-only
     Given I have azurerm_management_group_policy_assignment defined
     Then it must contain name
-    And its value must match the "^(?=.{1,64}$)pa-.+$" regex
+    And its value must match the "^(?=.{1,24}$)pa-.+$" regex
 
   @case_sensitive
   Scenario: azurerm_management_group_policy_set_definition names follow the convention for Policy Set Definition

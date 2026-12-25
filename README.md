@@ -53,7 +53,7 @@ for nearly every type) against an anchored, case-sensitive regular expression bu
 convention:
 
 - The construct, such as `sa${infix}${outfix}${suffix}${numbering}` for a storage account.
-- The token rules the convention publishes: a 2-4 letter infix, a 2-3 letter region code, an
+- The token rules the convention publishes: a 2-4 letter infix, a region code such as `uks` or `eus2`, an
   approved environment stage and a three-digit number.
 - The length range Azure allows for the resource.
 

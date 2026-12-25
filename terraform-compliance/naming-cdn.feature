@@ -8,18 +8,18 @@ Feature: Azure naming convention for Microsoft.Cdn
     # CDN Profile Endpoint: cdne-${infix}-${outfix}-${suffix}-${numbering}, for example cdne-ldo-uks-prd-001
     Given I have azurerm_cdn_endpoint defined
     Then it must contain name
-    And its value must match the "^(?=.{1,50}$)cdne-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,50}$)cdne-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_cdn_frontdoor_profile names follow the convention for Azure Front Door (Standard/Premium)
     # Azure Front Door (Standard/Premium): afd-${infix}-${outfix}-${suffix}-${numbering}, for example afd-ldo-uks-prd-001
     Given I have azurerm_cdn_frontdoor_profile defined
     Then it must contain name
-    And its value must match the "^(?=.{5,64}$)afd-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)afd-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_cdn_profile names follow the convention for CDN Profile
     # CDN Profile: cdnp-${infix}-${outfix}-${suffix}-${numbering}, for example cdnp-ldo-ukw-dev-001
     Given I have azurerm_cdn_profile defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)cdnp-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)cdnp-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex

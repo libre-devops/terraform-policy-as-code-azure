@@ -5,21 +5,21 @@ Feature: Azure naming convention for Microsoft.Batch
 
   @case_sensitive
   Scenario: azurerm_batch_account names follow the convention for Batch Account
-    # Batch Account: ba-${infix}-${outfix}-${suffix}-${numbering}, for example ba-ldo-uks-prd-001
+    # Batch Account: ba${infix}${outfix}${suffix}${numbering}, for example baldouksprd001
     Given I have azurerm_batch_account defined
     Then it must contain name
-    And its value must match the "^(?=.{3,24}$)ba-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{3,24}$)ba[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_batch_application names follow the convention for Batch Account Application
     # Batch Account Application: baapp-${infix}-${outfix}-${suffix}, for example baapp-ldo-uks-prd
     Given I have azurerm_batch_application defined
     Then it must contain name
-    And its value must match the "^(?=.{1,64}$)baapp-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?$" regex
+    And its value must match the "^(?=.{1,64}$)baapp-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?$" regex
 
   @case_sensitive
   Scenario: azurerm_batch_pool names follow the convention for Batch Account Pool
     # Batch Account Pool: bapool-${infix}-${outfix}-${suffix}, for example bapool-ldo-uks-prd
     Given I have azurerm_batch_pool defined
     Then it must contain name
-    And its value must match the "^(?=.{1,64}$)bapool-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?$" regex
+    And its value must match the "^(?=.{1,64}$)bapool-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?$" regex

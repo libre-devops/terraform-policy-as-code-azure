@@ -5,7 +5,7 @@ Feature: Azure naming convention for Microsoft.ManagedIdentity
 
   @case_sensitive
   Scenario: azurerm_user_assigned_identity names follow the convention for User Assigned Managed Identity
-    # User Assigned Managed Identity: id-${infix}-${outfix}-${suffix}-${numbering}, for example id-ldo-uks-prd-001
+    # User Assigned Managed Identity: id-[${purpose}-]${infix}-${outfix}-${suffix}-${numbering}, for example id-sentinel-playbooks-ldo-uks-prd-001
     Given I have azurerm_user_assigned_identity defined
     Then it must contain name
-    And its value must match the "^(?=.{3,128}$)id-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{3,128}$)id-(?:.+-)?[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex

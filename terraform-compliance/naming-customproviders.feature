@@ -5,7 +5,7 @@ Feature: Azure naming convention for Microsoft.CustomProviders
 
   @case_sensitive
   Scenario: azurerm_custom_provider names follow the convention for Custom Provider Resource Provider
-    # Custom Provider Resource Provider: cprep-${infix}-${outfix}-${suffix}-${numbering}, for example cprep-ldo-uks-prd-001
+    # Custom Provider Resource Provider: cprep${infix}${outfix}${suffix}${numbering}, for example cprepldouksprd001
     Given I have azurerm_custom_provider defined
     Then it must contain name
-    And its value must match the "^(?=.{3,64}$)cprep-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{3,64}$)cprep[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex

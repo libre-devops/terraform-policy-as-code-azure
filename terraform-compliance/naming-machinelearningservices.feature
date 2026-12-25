@@ -8,46 +8,46 @@ Feature: Azure naming convention for Microsoft.MachineLearningServices
     # Foundry Hub (hub-based projects): aifh-${infix}-${outfix}-${suffix}-${numbering}, for example aifh-ldo-uks-prd-001
     Given I have azurerm_ai_foundry defined
     Then it must contain name
-    And its value must match the "^(?=.{2,32}$)aifh-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{3,33}$)aifh-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_ai_foundry_project names follow the convention for Foundry Hub Project (legacy)
     # Foundry Hub Project (legacy): aifp-${infix}-${outfix}-${suffix}-${numbering}, for example aifp-ldo-uks-prd-001
     Given I have azurerm_ai_foundry_project defined
     Then it must contain name
-    And its value must match the "^(?=.{2,32}$)aifp-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{3,33}$)aifp-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_machine_learning_compute_cluster names follow the convention for Machine Learning Service Workspace Compute
-    # Machine Learning Service Workspace Compute: mlswc${infix}${outfix}${suffix}${numbering}, for example mlswchwuksprd001
+    # Machine Learning Service Workspace Compute: mlswc${infix}${outfix}${suffix}${numbering}, for example mlswcldouksprd001
     Given I have azurerm_machine_learning_compute_cluster defined
     Then it must contain name
-    And its value must match the "^(?=.{2,16}$)mlswc[a-z]{2,4}[a-z]{2,3}(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
+    And its value must match the "^(?=.{3,24}$)mlswc[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_machine_learning_compute_instance names follow the convention for Machine Learning Service Workspace Compute
-    # Machine Learning Service Workspace Compute: mlswc${infix}${outfix}${suffix}${numbering}, for example mlswchwuksprd001
+    # Machine Learning Service Workspace Compute: mlswc${infix}${outfix}${suffix}${numbering}, for example mlswcldouksprd001
     Given I have azurerm_machine_learning_compute_instance defined
     Then it must contain name
-    And its value must match the "^(?=.{2,16}$)mlswc[a-z]{2,4}[a-z]{2,3}(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
+    And its value must match the "^(?=.{3,24}$)mlswc[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
-  Scenario: azurerm_machine_learning_inference_cluster names follow the convention for Machine Learning Service Workspace Compute
-    # Machine Learning Service Workspace Compute: mlswc${infix}${outfix}${suffix}${numbering}, for example mlswchwuksprd001
+  Scenario: azurerm_machine_learning_inference_cluster names follow the convention for Machine Learning Service Workspace Compute (attached)
+    # Machine Learning Service Workspace Compute (attached): mlswc${infix}${outfix}${suffix}${numbering}, for example mlswchwuksprd001
     Given I have azurerm_machine_learning_inference_cluster defined
     Then it must contain name
-    And its value must match the "^(?=.{2,16}$)mlswc[a-z]{2,4}[a-z]{2,3}(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
+    And its value must match the "^(?=.{2,16}$)mlswc[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
-  Scenario: azurerm_machine_learning_synapse_spark names follow the convention for Machine Learning Service Workspace Compute
-    # Machine Learning Service Workspace Compute: mlswc${infix}${outfix}${suffix}${numbering}, for example mlswchwuksprd001
+  Scenario: azurerm_machine_learning_synapse_spark names follow the convention for Machine Learning Service Workspace Compute (attached)
+    # Machine Learning Service Workspace Compute (attached): mlswc${infix}${outfix}${suffix}${numbering}, for example mlswchwuksprd001
     Given I have azurerm_machine_learning_synapse_spark defined
     Then it must contain name
-    And its value must match the "^(?=.{2,16}$)mlswc[a-z]{2,4}[a-z]{2,3}(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
+    And its value must match the "^(?=.{2,16}$)mlswc[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_machine_learning_workspace names follow the convention for Machine Learning Service Workspace
     # Machine Learning Service Workspace: mlsw-${infix}-${outfix}-${suffix}-${numbering}, for example mlsw-ldo-uks-prd-001
     Given I have azurerm_machine_learning_workspace defined
     Then it must contain name
-    And its value must match the "^(?=.{3,33}$)mlsw-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{3,33}$)mlsw-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex

@@ -8,11 +8,11 @@ Feature: Azure naming convention for Microsoft.StorageSync
     # Storage Sync Service: sasyncsvc-${infix}-${outfix}-${suffix}-${numbering}, for example sasyncsvc-ldo-uks-prd-001
     Given I have azurerm_storage_sync defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)sasyncsvc-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)sasyncsvc-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_storage_sync_group names follow the convention for Storage Sync Group
     # Storage Sync Group: sasyncgrp-${infix}-${outfix}-${suffix}-${numbering}, for example sasyncgrp-ldo-uks-prd-001
     Given I have azurerm_storage_sync_group defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)sasyncgrp-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)sasyncgrp-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex

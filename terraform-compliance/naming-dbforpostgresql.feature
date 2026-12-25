@@ -8,11 +8,11 @@ Feature: Azure naming convention for Microsoft.DBforPostgreSQL
     # Cosmos DB for PostgreSQL Cluster: cospos-${infix}-${outfix}-${suffix}-${numbering}, for example cospos-ldo-uks-prd-001
     Given I have azurerm_cosmosdb_postgresql_cluster defined
     Then it must contain name
-    And its value must match the "^(?=.{3,40}$)cospos-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{3,40}$)cospos-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_postgresql_flexible_server names follow the convention for DB for PostgreSQL Flexible Server
     # DB for PostgreSQL Flexible Server: psql-${infix}-${outfix}-${suffix}-${numbering}, for example psql-ldo-uks-prd-001
     Given I have azurerm_postgresql_flexible_server defined
     Then it must contain name
-    And its value must match the "^(?=.{3,63}$)psql-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{3,63}$)psql-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex

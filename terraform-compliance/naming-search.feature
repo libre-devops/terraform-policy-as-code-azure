@@ -8,4 +8,4 @@ Feature: Azure naming convention for Microsoft.Search
     # AI Search Service: srch-${infix}-${outfix}-${suffix}-${numbering}, for example srch-ldo-uks-prd-001
     Given I have azurerm_search_service defined
     Then it must contain name
-    And its value must match the "^(?=.{3,24}$)srch-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{2,60}$)srch-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex

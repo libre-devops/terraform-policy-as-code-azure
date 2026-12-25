@@ -4,20 +4,20 @@ Feature: Azure naming convention for Microsoft.DocumentDB
   Names follow the Libre DevOps Azure naming convention.
 
   @case_sensitive
-  Scenario: azurerm_cosmosdb_account names follow the convention for Document DB Account or Cosmos DB for NoSQL Account or Cosmos DB for Apache Cassandra Account or Cosmos DB for MongoDB Account or Cosmos DB for Table Account or Cosmos DB for Apache Gremlin Account
+  Scenario: azurerm_cosmosdb_account names follow the convention for Cosmos DB Account or Cosmos DB for NoSQL Account or Cosmos DB for Apache Cassandra Account or Cosmos DB for MongoDB Account or Cosmos DB for Table Account or Cosmos DB for Apache Gremlin Account
     # Cosmos DB for Apache Gremlin Account: cosgrm-${infix}-${outfix}-${suffix}-${numbering}, for example cosgrm-ldo-uks-prd-001
     # Cosmos DB for Table Account: costab-${infix}-${outfix}-${suffix}-${numbering}, for example costab-ldo-uks-prd-001
     # Cosmos DB for MongoDB Account: cosmon-${infix}-${outfix}-${suffix}-${numbering}, for example cosmon-ldo-uks-prd-001
     # Cosmos DB for Apache Cassandra Account: coscas-${infix}-${outfix}-${suffix}-${numbering}, for example coscas-ldo-uks-prd-001
     # Cosmos DB for NoSQL Account: cosno-${infix}-${outfix}-${suffix}-${numbering}, for example cosno-ldo-uks-prd-001
-    # Document DB Account: cosmos-${infix}-${outfix}-${suffix}-${numbering}, for example cosmos-ldo-uks-prd-001
+    # Cosmos DB Account: cosmos-${infix}-${outfix}-${suffix}-${numbering}, for example cosmos-ldo-uks-prd-001
     Given I have azurerm_cosmosdb_account defined
     Then it must contain name
-    And its value must match the "^(?:(?=.{3,44}$)cosmos-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$|(?=.{3,44}$)cosno-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$|(?=.{3,44}$)coscas-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$|(?=.{3,44}$)cosmon-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$|(?=.{3,44}$)costab-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$|(?=.{3,44}$)cosgrm-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$)" regex
+    And its value must match the "^(?:(?=.{3,44}$)cosmos-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$|(?=.{3,44}$)cosno-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$|(?=.{3,44}$)coscas-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$|(?=.{3,44}$)cosmon-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$|(?=.{3,44}$)costab-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$|(?=.{3,44}$)cosgrm-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$)" regex
 
   @case_sensitive
-  Scenario: azurerm_cosmosdb_sql_database names follow the convention for Document DB SQL Database
-    # Document DB SQL Database: cosdb-${infix}-${outfix}-${suffix}-${numbering}, for example cosdb-ldo-uks-prd-001
+  Scenario: azurerm_cosmosdb_sql_database names follow the convention for Cosmos DB for NoSQL Database
+    # Cosmos DB for NoSQL Database: cosdb-${infix}-${outfix}-${suffix}-${numbering}, for example cosdb-ldo-uks-prd-001
     Given I have azurerm_cosmosdb_sql_database defined
     Then it must contain name
-    And its value must match the "^(?=.{3,44}$)cosdb-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{3,44}$)cosdb-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex

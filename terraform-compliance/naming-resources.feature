@@ -8,4 +8,4 @@ Feature: Azure naming convention for Microsoft.Resources
     # Resource Group: rg-${infix}-${outfix}-${suffix}-${numbering}, for example rg-ldo-uks-prd-001
     Given I have azurerm_resource_group defined
     Then it must contain name
-    And its value must match the "^(?=.{1,90}$)rg-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,90}$)rg-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex

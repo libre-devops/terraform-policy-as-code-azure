@@ -8,18 +8,18 @@ Feature: Azure naming convention for Microsoft.App
     # Container App: ca-${infix}-${outfix}-${suffix}-${numbering}, for example ca-ldo-uks-prd-001
     Given I have azurerm_container_app defined
     Then it must contain name
-    And its value must match the "^(?=.{2,32}$)ca-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{2,32}$)ca-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_container_app_environment names follow the convention for Container App Environment
     # Container App Environment: cae-${infix}-${outfix}-${suffix}-${numbering}, for example cae-ldo-uks-prd-001
     Given I have azurerm_container_app_environment defined
     Then it must contain name
-    And its value must match the "^(?=.{2,32}$)cae-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{2,32}$)cae-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_container_app_job names follow the convention for Container App Job
     # Container App Job: caj-${infix}-${outfix}-${suffix}-${numbering}, for example caj-ldo-uks-prd-001
     Given I have azurerm_container_app_job defined
     Then it must contain name
-    And its value must match the "^(?=.{2,32}$)caj-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{2,32}$)caj-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
