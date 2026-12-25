@@ -8,25 +8,25 @@ Feature: Azure naming convention for Microsoft.DesktopVirtualization
     # Azure Virtual Desktop Application Group: vdag-${infix}-${outfix}-${suffix}-${numbering}, for example vdag-ldo-uks-prd-001
     Given I have azurerm_virtual_desktop_application_group defined
     Then it must contain name
-    And its value must match the "^(?=.{3,64}$)vdag-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{3,64}$)vdag-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_virtual_desktop_host_pool names follow the convention for Azure Virtual Desktop Host Pool
     # Azure Virtual Desktop Host Pool: vdpool-${infix}-${outfix}-${suffix}-${numbering}, for example vdpool-ldo-uks-prd-001
     Given I have azurerm_virtual_desktop_host_pool defined
     Then it must contain name
-    And its value must match the "^(?=.{3,64}$)vdpool-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{3,64}$)vdpool-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_virtual_desktop_scaling_plan names follow the convention for Azure Virtual Desktop Scaling Plan
     # Azure Virtual Desktop Scaling Plan: vdscaling-${infix}-${outfix}-${suffix}-${numbering}, for example vdscaling-ldo-uks-prd-001
     Given I have azurerm_virtual_desktop_scaling_plan defined
     Then it must contain name
-    And its value must match the "^(?=.{3,64}$)vdscaling-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{3,64}$)vdscaling-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_virtual_desktop_workspace names follow the convention for Azure Virtual Desktop Workspace
     # Azure Virtual Desktop Workspace: vdws-${infix}-${outfix}-${suffix}-${numbering}, for example vdws-ldo-uks-prd-001
     Given I have azurerm_virtual_desktop_workspace defined
     Then it must contain name
-    And its value must match the "^(?=.{3,64}$)vdws-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{3,64}$)vdws-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex

@@ -8,4 +8,4 @@ Feature: Azure naming convention for Microsoft.AppConfiguration
     # App Configuration Store: appcs-${infix}-${outfix}-${suffix}-${numbering}, for example appcs-ldo-uks-prd-001
     Given I have azurerm_app_configuration defined
     Then it must contain name
-    And its value must match the "^(?=.{5,50}$)appcs-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{5,50}$)appcs-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex

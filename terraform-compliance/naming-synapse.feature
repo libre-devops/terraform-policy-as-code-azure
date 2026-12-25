@@ -15,11 +15,11 @@ Feature: Azure naming convention for Microsoft.Synapse
     # Synapse SQL Dedicated Pool: syndp${infix}${suffix}${numbering}, for example syndpldoprd001
     Given I have azurerm_synapse_sql_pool defined
     Then it must contain name
-    And its value must match the "^(?=.{1,15}$)syndp[a-z]{2,4}(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,60}$)syndp[a-z]{2,4}(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_synapse_workspace names follow the convention for Synapse Workspace
     # Synapse Workspace: synw-${infix}-${outfix}-${suffix}-${numbering}, for example synw-ldo-uks-prd-001
     Given I have azurerm_synapse_workspace defined
     Then it must contain name
-    And its value must match the "^(?=.{1,50}$)synw-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,50}$)synw-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex

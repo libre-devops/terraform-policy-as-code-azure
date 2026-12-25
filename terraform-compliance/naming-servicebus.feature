@@ -8,7 +8,7 @@ Feature: Azure naming convention for Microsoft.ServiceBus
     # Service Bus Namespace: sb-${infix}-${outfix}-${suffix}-${numbering}, for example sb-ldo-uks-prd-001
     Given I have azurerm_servicebus_namespace defined
     Then it must contain name
-    And its value must match the "^(?=.{6,50}$)sb-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{6,50}$)sb-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_servicebus_namespace_authorization_rule names follow the convention for Service Bus Authorization Rule
@@ -22,7 +22,7 @@ Feature: Azure naming convention for Microsoft.ServiceBus
     # Service Bus DR Config: sbdrconf-${infix}-${outfix}-${suffix}-${numbering}, for example sbdrconf-ldo-uks-prd-001
     Given I have azurerm_servicebus_namespace_disaster_recovery_config defined
     Then it must contain name
-    And its value must match the "^(?=.{6,50}$)sbdrconf-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{6,50}$)sbdrconf-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_servicebus_queue names follow the convention for Service Bus Queue

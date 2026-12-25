@@ -8,25 +8,25 @@ Feature: Azure naming convention for Microsoft.Relay
     # Relay Hybrid Connection: hycon-${infix}-${outfix}-${suffix}-${numbering}, for example hycon-ldo-uks-prd-001
     Given I have azurerm_relay_hybrid_connection defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)hycon-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)hycon-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_relay_hybrid_connection_authorization_rule names follow the convention for Relay Hybrid Connection Authorization Rule
     # Relay Hybrid Connection Authorization Rule: rule-${infix}-${outfix}-${suffix}-${numbering}, for example rule-ldo-uks-prd-001
     Given I have azurerm_relay_hybrid_connection_authorization_rule defined
     Then it must contain name
-    And its value must match the "^(?=.{1,50}$)rule-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,50}$)rule-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_relay_namespace names follow the convention for Relay Namespace
     # Relay Namespace: rn-${infix}-${outfix}-${suffix}-${numbering}, for example rn-ldo-uks-prd-001
     Given I have azurerm_relay_namespace defined
     Then it must contain name
-    And its value must match the "^(?=.{6,50}$)rn-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{6,50}$)rn-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_relay_namespace_authorization_rule names follow the convention for Relay Authorization Rule
     # Relay Authorization Rule: rule-${infix}-${outfix}-${suffix}-${numbering}, for example rule-ldo-uks-prd-001
     Given I have azurerm_relay_namespace_authorization_rule defined
     Then it must contain name
-    And its value must match the "^(?=.{1,50}$)rule-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,50}$)rule-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex

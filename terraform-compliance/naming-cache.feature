@@ -8,18 +8,18 @@ Feature: Azure naming convention for Microsoft.Cache
     # Azure Managed Redis: amr-${infix}-${outfix}-${suffix}-${numbering}, for example amr-ldo-uks-prd-001
     Given I have azurerm_managed_redis defined
     Then it must contain name
-    And its value must match the "^(?=.{1,60}$)amr-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,60}$)amr-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_redis_cache names follow the convention for Redis Cache
     # Redis Cache: redis-${infix}-${outfix}-${suffix}-${numbering}, for example redis-ldo-uks-prd-001
     Given I have azurerm_redis_cache defined
     Then it must contain name
-    And its value must match the "^(?=.{1,63}$)redis-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,63}$)redis-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_redis_firewall_rule names follow the convention for Redis Cache Firewall Rule
-    # Redis Cache Firewall Rule: rule-${redis_name}-${rule_description}, for example rule-redis-ldo-uks-prd-001-allow-443
+    # Redis Cache Firewall Rule: rule${rule_description}, for example ruleallowoffice
     Given I have azurerm_redis_firewall_rule defined
     Then it must contain name
-    And its value must match the "^(?=.{1,256}$)rule-.+-.+$" regex
+    And its value must match the "^(?=.{1,256}$)rule.+$" regex

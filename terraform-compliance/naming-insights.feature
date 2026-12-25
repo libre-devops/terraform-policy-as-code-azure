@@ -8,35 +8,35 @@ Feature: Azure naming convention for Microsoft.Insights
     # Application Insights: appi-${infix}-${outfix}-${suffix}-${numbering}, for example appi-ldo-uks-prd-001
     Given I have azurerm_application_insights defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)appi-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)appi-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_monitor_action_group names follow the convention for Insights Action Group
     # Insights Action Group: ag-${infix}-${outfix}-${suffix}-${numbering}, for example ag-ldo-uks-prd-001
     Given I have azurerm_monitor_action_group defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)ag-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)ag-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_monitor_activity_log_alert names follow the convention for Insights Activity Log Alert
     # Insights Activity Log Alert: ala-${infix}-${outfix}-${suffix}-${numbering}, for example ala-ldo-uks-prd-001
     Given I have azurerm_monitor_activity_log_alert defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)ala-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)ala-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_monitor_data_collection_endpoint names follow the convention for Data Collection Endpoint
     # Data Collection Endpoint: dce-${infix}-${outfix}-${suffix}-${numbering}, for example dce-ldo-uks-prd-001
     Given I have azurerm_monitor_data_collection_endpoint defined
     Then it must contain name
-    And its value must match the "^(?=.{3,44}$)dce-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{3,44}$)dce-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_monitor_data_collection_rule names follow the convention for Data Collection Rule
     # Data Collection Rule: dcr-${infix}-${outfix}-${suffix}-${numbering}, for example dcr-ldo-uks-prd-001
     Given I have azurerm_monitor_data_collection_rule defined
     Then it must contain name
-    And its value must match the "^(?=.{3,44}$)dcr-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{3,44}$)dcr-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_monitor_data_collection_rule_association names follow the convention for Data Collection Rule Association or Data Collection Endpoint Association
@@ -48,7 +48,7 @@ Feature: Azure naming convention for Microsoft.Insights
 
   @case_sensitive
   Scenario: azurerm_monitor_diagnostic_setting names follow the convention for Diagnostic Setting
-    # Diagnostic Setting: diag-${resource_name}, for example diag-vmcrgusepoc001
+    # Diagnostic Setting: diag-${resource_name}, for example diag-kv-ldo-uks-prd-001
     Given I have azurerm_monitor_diagnostic_setting defined
     Then it must contain name
     And its value must match the "^(?=.{1,260}$)diag-.+$" regex
@@ -58,14 +58,14 @@ Feature: Azure naming convention for Microsoft.Insights
     # Insights Metric Alert: ma-${infix}-${outfix}-${suffix}-${numbering}, for example ma-ldo-uks-prd-001
     Given I have azurerm_monitor_metric_alert defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)ma-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)ma-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_monitor_private_link_scope names follow the convention for Azure Monitor Private Link Scope
     # Azure Monitor Private Link Scope: ampls-${infix}-${outfix}-${suffix}-${numbering}, for example ampls-ldo-uks-prd-001
     Given I have azurerm_monitor_private_link_scope defined
     Then it must contain name
-    And its value must match the "^(?=.{1,255}$)ampls-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,255}$)ampls-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_monitor_private_link_scoped_service names follow the convention for Azure Monitor Private Link Scoped Service
@@ -79,18 +79,18 @@ Feature: Azure naming convention for Microsoft.Insights
     # Insights Scheduled Query Rules: sqr-${infix}-${outfix}-${suffix}-${numbering}, for example sqr-ldo-uks-prd-001
     Given I have azurerm_monitor_scheduled_query_rules_alert defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)sqr-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)sqr-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_monitor_scheduled_query_rules_alert_v2 names follow the convention for Insights Scheduled Query Rules
     # Insights Scheduled Query Rules: sqr-${infix}-${outfix}-${suffix}-${numbering}, for example sqr-ldo-uks-prd-001
     Given I have azurerm_monitor_scheduled_query_rules_alert_v2 defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)sqr-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)sqr-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_monitor_scheduled_query_rules_log names follow the convention for Insights Scheduled Query Rules
     # Insights Scheduled Query Rules: sqr-${infix}-${outfix}-${suffix}-${numbering}, for example sqr-ldo-uks-prd-001
     Given I have azurerm_monitor_scheduled_query_rules_log defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)sqr-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)sqr-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex

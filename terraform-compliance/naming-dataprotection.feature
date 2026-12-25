@@ -8,4 +8,4 @@ Feature: Azure naming convention for Microsoft.DataProtection
     # Backup Vault: bvault-${infix}-${outfix}-${suffix}-${numbering}, for example bvault-ldo-uks-prd-001
     Given I have azurerm_data_protection_backup_vault defined
     Then it must contain name
-    And its value must match the "^(?=.{2,50}$)bvault-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{2,50}$)bvault-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex

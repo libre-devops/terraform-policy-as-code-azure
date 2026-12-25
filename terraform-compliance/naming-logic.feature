@@ -8,60 +8,60 @@ Feature: Azure naming convention for Microsoft.Logic
     # Logic Integration Account: ia-${infix}-${outfix}-${suffix}-${numbering}, for example ia-ldo-uks-prd-001
     Given I have azurerm_logic_app_integration_account defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)ia-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)ia-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_logic_app_integration_account_assembly names follow the convention for Logic Assembly
     # Logic Assembly: iaasem-${infix}-${outfix}-${suffix}-${numbering}, for example iaasem-ldo-uks-prd-001
     Given I have azurerm_logic_app_integration_account_assembly defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)iaasem-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)iaasem-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_logic_app_integration_account_batch_configuration names follow the convention for Logic Batch Configuration
-    # Logic Batch Configuration: iabconf-${infix}-${outfix}-${suffix}-${numbering}, for example iabconf-ldo-uks-prd-001
+    # Logic Batch Configuration: iabconf${infix}${outfix}${suffix}${numbering}, for example iabconfldouksprd001
     Given I have azurerm_logic_app_integration_account_batch_configuration defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)iabconf-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,20}$)iabconf[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_logic_app_integration_account_certificate names follow the convention for Logic Certificate
     # Logic Certificate: cert-${infix}-${outfix}-${suffix}-${numbering}, for example cert-ldo-uks-prd-001
     Given I have azurerm_logic_app_integration_account_certificate defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)cert-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)cert-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_logic_app_integration_account_map names follow the convention for Logic Map
     # Logic Map: iamap-${infix}-${outfix}-${suffix}-${numbering}, for example iamap-ldo-uks-prd-001
     Given I have azurerm_logic_app_integration_account_map defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)iamap-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)iamap-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_logic_app_integration_account_partner names follow the convention for Logic Partner
     # Logic Partner: iapart-${infix}-${outfix}-${suffix}-${numbering}, for example iapart-ldo-uks-prd-001
     Given I have azurerm_logic_app_integration_account_partner defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)iapart-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)iapart-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_logic_app_integration_account_schema names follow the convention for Logic Schema
     # Logic Schema: iaschem-${infix}-${outfix}-${suffix}-${numbering}, for example iaschem-ldo-uks-prd-001
     Given I have azurerm_logic_app_integration_account_schema defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)iaschem-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)iaschem-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_logic_app_integration_account_session names follow the convention for Logic Session
     # Logic Session: iasess-${infix}-${outfix}-${suffix}-${numbering}, for example iasess-ldo-uks-prd-001
     Given I have azurerm_logic_app_integration_account_session defined
     Then it must contain name
-    And its value must match the "^(?=.{1,80}$)iasess-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,80}$)iasess-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_logic_app_workflow names follow the convention for Logic Workflow
     # Logic Workflow: logic-${infix}-${outfix}-${suffix}-${numbering}, for example logic-ldo-uks-prd-001
     Given I have azurerm_logic_app_workflow defined
     Then it must contain name
-    And its value must match the "^(?=.{1,43}$)logic-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,43}$)logic-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex

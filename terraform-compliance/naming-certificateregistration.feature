@@ -5,7 +5,7 @@ Feature: Azure naming convention for Microsoft.CertificateRegistration
 
   @case_sensitive
   Scenario: azurerm_app_service_certificate_order names follow the convention for Certificate Registration Order
-    # Certificate Registration Order: cerco-${infix}-${outfix}-${suffix}-${numbering}, for example cerco-ldo-uks-prd-001
+    # Certificate Registration Order: cerco${infix}${outfix}${suffix}${numbering}, for example cercoldouksprd001
     Given I have azurerm_app_service_certificate_order defined
     Then it must contain name
-    And its value must match the "^(?=.{3,30}$)cerco-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{3,50}$)cerco[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex

@@ -8,4 +8,4 @@ Feature: Azure naming convention for Microsoft.DBforMySQL
     # DB for MySQL Flexible Server: mysql-${infix}-${outfix}-${suffix}-${numbering}, for example mysql-ldo-uks-prd-001
     Given I have azurerm_mysql_flexible_server defined
     Then it must contain name
-    And its value must match the "^(?=.{3,63}$)mysql-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{3,63}$)mysql-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex

@@ -8,7 +8,7 @@ Feature: Azure naming convention for Microsoft.ApiManagement
     # API Management: apim-${infix}-${outfix}-${suffix}-${numbering}, for example apim-ldo-ukw-dev-004
     Given I have azurerm_api_management defined
     Then it must contain name
-    And its value must match the "^(?=.{1,50}$)apim-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,50}$)apim-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_api_management_api names follow the convention for API Management API
@@ -53,6 +53,13 @@ Feature: Azure naming convention for Microsoft.ApiManagement
     And its value must match the "^(?=.{1,80}$)apitg-.+$" regex
 
   @case_sensitive
+  Scenario: azurerm_api_management_api_version_set names follow the convention for API Management API Version Set
+    # API Management API Version Set: apivs-${api_name}-${version}, for example apivs-myapi-v1
+    Given I have azurerm_api_management_api_version_set defined
+    Then it must contain name
+    And its value must match the "^(?=.{1,80}$)apivs-.+-.+$" regex
+
+  @case_sensitive
   Scenario: azurerm_api_management_authorization_server names follow the convention for API Management Authorization Server
     # API Management Authorization Server: apias-${api_name}, for example apias-myapi
     Given I have azurerm_api_management_authorization_server defined
@@ -74,20 +81,6 @@ Feature: Azure naming convention for Microsoft.ApiManagement
     And its value must match the "^(?=.{1,80}$)apic-.+$" regex
 
   @case_sensitive
-  Scenario: azurerm_api_management_diagnostic names follow the convention for API Management Diagnostic
-    # API Management Diagnostic: apid-${logger_name}-${diagnostic_name}, for example apid-apimlogger-trace
-    Given I have azurerm_api_management_diagnostic defined
-    Then it must contain identifier
-    And its value must match the "^(?=.{1,80}$)apid-.+-.+$" regex
-
-  @case_sensitive
-  Scenario: azurerm_api_management_email_template names follow the convention for API Management Template
-    # API Management Template: apitmpl-${template_name}, for example apitmpl-confirm-user-sign-up
-    Given I have azurerm_api_management_email_template defined
-    Then it must contain template_name
-    And its value must match the "^(?=.{1,80}$)apitmpl-.+$" regex
-
-  @case_sensitive
   Scenario: azurerm_api_management_group names follow the convention for API Management Group
     # API Management Group: apig-${group_name}, for example apig-admins
     Given I have azurerm_api_management_group defined
@@ -100,6 +93,13 @@ Feature: Azure naming convention for Microsoft.ApiManagement
     Given I have azurerm_api_management_logger defined
     Then it must contain name
     And its value must match the "^(?=.{1,80}$)apil-.+$" regex
+
+  @case_sensitive
+  Scenario: azurerm_api_management_named_value names follow the convention for API Management Named Value
+    # API Management Named Value: apiprop-${property_name}, for example apiprop-example-property
+    Given I have azurerm_api_management_named_value defined
+    Then it must contain name
+    And its value must match the "^(?=.{1,256}$)apiprop-.+$" regex
 
   @case_sensitive
   Scenario: azurerm_api_management_openid_connect_provider names follow the convention for API Management OpenID Connect Provider

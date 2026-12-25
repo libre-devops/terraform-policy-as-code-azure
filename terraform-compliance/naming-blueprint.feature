@@ -8,4 +8,4 @@ Feature: Azure naming convention for Microsoft.Blueprint
     # Blueprint Assignment: bpa-${infix}-${outfix}-${suffix}, for example bpa-ldo-ukw-prd
     Given I have azurerm_blueprint_assignment defined
     Then it must contain name
-    And its value must match the "^(?=.{1,90}$)bpa-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?$" regex
+    And its value must match the "^(?=.{1,90}$)bpa-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?$" regex

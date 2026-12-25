@@ -5,7 +5,7 @@ Feature: Azure naming convention for Microsoft.AnalysisServices
 
   @case_sensitive
   Scenario: azurerm_analysis_services_server names follow the convention for Analysis Services Server
-    # Analysis Services Server: as-${infix}-${outfix}-${suffix}-${numbering}, for example as-ldo-uks-prd-001
+    # Analysis Services Server: as${infix}${outfix}${suffix}${numbering}, for example asldouksprd001
     Given I have azurerm_analysis_services_server defined
     Then it must contain name
-    And its value must match the "^(?=.{3,63}$)as-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{3,63}$)as[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex

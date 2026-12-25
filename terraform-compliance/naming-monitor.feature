@@ -8,4 +8,4 @@ Feature: Azure naming convention for Microsoft.Monitor
     # Azure Monitor Workspace: amw-${infix}-${outfix}-${suffix}-${numbering}, for example amw-ldo-uks-prd-001
     Given I have azurerm_monitor_workspace defined
     Then it must contain name
-    And its value must match the "^(?=.{3,44}$)amw-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{3,44}$)amw-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex

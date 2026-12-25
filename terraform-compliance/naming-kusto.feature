@@ -8,39 +8,39 @@ Feature: Azure naming convention for Microsoft.Kusto
     # Kusto Cluster (Data Explorer): dec${infix}${outfix}${suffix}${numbering}, for example decldouksprd001
     Given I have azurerm_kusto_cluster defined
     Then it must contain name
-    And its value must match the "^(?=.{4,22}$)dec[a-z]{2,4}[a-z]{2,3}(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
+    And its value must match the "^(?=.{4,22}$)dec[a-z]{2,4}[a-z]{2,4}[0-9]?(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:[a-z]{2,4})?(?:[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_kusto_cosmosdb_data_connection names follow the convention for Kusto Data Connection
     # Kusto Data Connection: dedbc-${infix}-${outfix}-${suffix}-${numbering}, for example dedbc-ldo-uks-prd-001
     Given I have azurerm_kusto_cosmosdb_data_connection defined
     Then it must contain name
-    And its value must match the "^(?=.{1,40}$)dedbc-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,40}$)dedbc-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_kusto_database names follow the convention for Kusto Database
     # Kusto Database: dedb-${infix}-${outfix}-${suffix}-${numbering}, for example dedb-ldo-uks-prd-001
     Given I have azurerm_kusto_database defined
     Then it must contain name
-    And its value must match the "^(?=.{1,260}$)dedb-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,260}$)dedb-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_kusto_eventgrid_data_connection names follow the convention for Kusto Data Connection
     # Kusto Data Connection: dedbc-${infix}-${outfix}-${suffix}-${numbering}, for example dedbc-ldo-uks-prd-001
     Given I have azurerm_kusto_eventgrid_data_connection defined
     Then it must contain name
-    And its value must match the "^(?=.{1,40}$)dedbc-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,40}$)dedbc-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_kusto_eventhub_data_connection names follow the convention for Kusto Data Connection
     # Kusto Data Connection: dedbc-${infix}-${outfix}-${suffix}-${numbering}, for example dedbc-ldo-uks-prd-001
     Given I have azurerm_kusto_eventhub_data_connection defined
     Then it must contain name
-    And its value must match the "^(?=.{1,40}$)dedbc-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,40}$)dedbc-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
 
   @case_sensitive
   Scenario: azurerm_kusto_iothub_data_connection names follow the convention for Kusto Data Connection
     # Kusto Data Connection: dedbc-${infix}-${outfix}-${suffix}-${numbering}, for example dedbc-ldo-uks-prd-001
     Given I have azurerm_kusto_iothub_data_connection defined
     Then it must contain name
-    And its value must match the "^(?=.{1,40}$)dedbc-[a-z]{2,4}-[a-z]{2,3}-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
+    And its value must match the "^(?=.{1,40}$)dedbc-[a-z]{2,4}-[a-z]{2,4}[0-9]?-(?:poc|mvp|dev|tst|stg|uat|ppd|prd)(?:-[a-z]{2,4})?(?:-[0-9]{3})?$" regex
